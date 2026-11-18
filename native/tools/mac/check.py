@@ -106,7 +106,7 @@ def main():
     print('Calling conventions', flush=True)
     script('abi.py', a.mac, log='abi')
     print('Mac symbol table', flush=True)
-    script('table.py', a.mac, w('factorio-access-native.symbols'), log='table')
+    script('table.py', a.mac, w('factorio-access-mac.symbols'), log='table')
 
     summary = report(w)
     print(summary)

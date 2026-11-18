@@ -644,9 +644,8 @@ SymbolTable::SymbolTable(HMODULE image, std::filesystem::path exePath, std::file
 
 SymbolTable::~SymbolTable() { finish(); }
 
-// The cache's first line: the PDB it was resolved from, and the lookup rules it was resolved by. Bump
-// kResolverRules when a rule changes, so a cache made under the old one is resolved afresh.
-constexpr int kResolverRules = 2; // 2: a class's own members hide its bases'
+// The cache's first line: the PDB it was resolved from, and the lookup rules it was resolved by, so a
+// cache made under old rules is resolved afresh.
 std::string SymbolTable::cacheHeader() const { return std::format("{} rules {}", identity_->key(), kResolverRules); }
 
 void SymbolTable::loadCache() {

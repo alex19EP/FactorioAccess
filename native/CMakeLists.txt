@@ -222,6 +222,22 @@ add_dependencies(fa_native fa_stub)
 add_executable(fa_symbols_check tools/check_symbols.cpp)
 target_link_libraries(fa_symbols_check PRIVATE fa_core)
 
+# The resolver with the Mac form of the symbol table (symbols.h), built here so the Mac path is
+# checked without a Mac: fa_mac_symbols_check runs game::resolve against a Mac build's table and
+# executable.
+add_library(fa_core_mac STATIC
+  src/log.cpp
+  src/macho.cpp
+  src/symbols-mac.cpp
+  src/game.cpp
+)
+target_include_directories(fa_core_mac PUBLIC src)
+target_compile_definitions(fa_core_mac PUBLIC FA_MACHO_SYMBOLS)
+target_compile_options(fa_core_mac PUBLIC /W4 /permissive- /utf-8 /EHsc)
+
+add_executable(fa_mac_symbols_check tools/check_mac_symbols.cpp)
+target_link_libraries(fa_mac_symbols_check PRIVATE fa_core_mac)
+
 # The Graph A11y Kernel (spec: WH40KRTAccess/docs/graph-a11y-spec.md), STL only. The conformance
 # suite compiles it with no other include path, which is what keeps game code out of it.
 set(FA_GRAPH_SOURCES
