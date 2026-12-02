@@ -96,6 +96,16 @@ If multiple offsets are specified, multiple entities are created. The projectile
 
 **Optional:** Yes
 
+### rotate_offsets
+
+If `true`, `offsets` are rotated by the shooting direction of the target (e.g. when used in `source_effects` of an ammo), or by the orientation of the target entity if there is no shooting direction. An offset of `{0, -1}` then points one tile forward. The vertical component of the rotated offset is scaled by the projection constant (~0.7).
+
+**Type:** `boolean`
+
+**Optional:** Yes
+
+**Default:** False
+
 ### as_enemy
 
 If true, creates the entity as a member of the enemy force. If the surface.no_enemies_mode is true, the entity will not be created.

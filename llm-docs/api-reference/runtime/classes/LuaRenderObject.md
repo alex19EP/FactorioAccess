@@ -14,7 +14,7 @@ Unique identifier of this render object.
 
 Type of this object.
 
-**Read type:** `"text"` | `"line"` | `"circle"` | `"rectangle"` | `"arc"` | `"polygon"` | `"sprite"` | `"light"` | `"animation"`
+**Read type:** `"text"` | `"line"` | `"circle"` | `"rectangle"` | `"arc"` | `"polygon"` | `"sprite"` | `"light"` | `"animation"` | `"bitmap"`
 
 ### surface
 
@@ -106,7 +106,7 @@ If this object uses the target orientation.
 
 **Write type:** `boolean`
 
-**Subclasses:** Sprite, Polygon, Animation
+**Subclasses:** Sprite, Polygon, Animation, Bitmap
 
 ### tall
 
@@ -124,7 +124,7 @@ Color or tint of the object.
 
 **Write type:** `Color`
 
-**Subclasses:** Text, Line, Circle, Rectangle, Arc, Polygon, Sprite, Light, Animation
+**Subclasses:** Text, Line, Circle, Rectangle, Arc, Polygon, Sprite, Light, Animation, Bitmap
 
 ### width
 
@@ -196,7 +196,7 @@ Polygon vertices that are set to an entity will ignore this.
 
 **Write type:** `ScriptRenderTarget`
 
-**Subclasses:** Text, Circle, Arc, Polygon, Sprite, Light, Animation
+**Subclasses:** Text, Circle, Arc, Polygon, Sprite, Light, Animation, Bitmap
 
 ### orientation
 
@@ -208,7 +208,7 @@ Polygon vertices that are set to an entity will ignore this.
 
 **Write type:** `RealOrientation`
 
-**Subclasses:** Text, Polygon, Sprite, Light, Animation
+**Subclasses:** Text, Polygon, Sprite, Light, Animation, Bitmap
 
 ### scale
 
@@ -382,7 +382,7 @@ Sprite of the sprite or light.
 
 ### x_scale
 
-Horizontal scale of this sprite or animation. Write operation requires a valid number and clears `sprite_width`.
+Horizontal scale of this object. Write operation requires a valid number and clears `sprite_width`.
 
 **Read type:** `double`
 
@@ -390,11 +390,11 @@ Horizontal scale of this sprite or animation. Write operation requires a valid n
 
 **Optional:** Yes
 
-**Subclasses:** Sprite, Animation
+**Subclasses:** Sprite, Animation, Bitmap
 
 ### y_scale
 
-Vertical scale of this sprite or animation. Write operation requires a valid number and clears `sprite_height`.
+Vertical scale of this object. Write operation requires a valid number and clears `sprite_height`.
 
 **Read type:** `double`
 
@@ -402,11 +402,11 @@ Vertical scale of this sprite or animation. Write operation requires a valid num
 
 **Optional:** Yes
 
-**Subclasses:** Sprite, Animation
+**Subclasses:** Sprite, Animation, Bitmap
 
 ### sprite_width
 
-Width of this sprite or animation in tiles. If set, the sprite or animation is stretched to this width regardless of its original size. `nil` if `x_scale` is set. Writing requires a number greater than 0 and clears `x_scale`.
+Width of this object in tiles. If set, the picture is stretched to this width regardless of its original size. `nil` if `x_scale` is set. Writing requires a number greater than 0 and clears `x_scale`.
 
 **Read type:** `double`
 
@@ -414,11 +414,11 @@ Width of this sprite or animation in tiles. If set, the sprite or animation is s
 
 **Optional:** Yes
 
-**Subclasses:** Sprite, Animation
+**Subclasses:** Sprite, Animation, Bitmap
 
 ### sprite_height
 
-Height of this sprite or animation in tiles. If set, the sprite or animation is stretched to this height regardless of its original size. `nil` if `y_scale` is set. Writing requires a number greater than 0 and clears `y_scale`.
+Height of this object in tiles. If set, the picture is stretched to this height regardless of its original size. `nil` if `y_scale` is set. Writing requires a number greater than 0 and clears `y_scale`.
 
 **Read type:** `double`
 
@@ -426,17 +426,17 @@ Height of this sprite or animation in tiles. If set, the sprite or animation is 
 
 **Optional:** Yes
 
-**Subclasses:** Sprite, Animation
+**Subclasses:** Sprite, Animation, Bitmap
 
 ### render_layer
 
-Render layer of this sprite or animation.
+Render layer of this object.
 
 **Read type:** `RenderLayer`
 
 **Write type:** `RenderLayer`
 
-**Subclasses:** Sprite, Animation
+**Subclasses:** Sprite, Animation, Bitmap
 
 ### orientation_target
 
@@ -450,27 +450,27 @@ Polygon vertices that are set to an entity will ignore this.
 
 **Optional:** Yes
 
-**Subclasses:** Polygon, Sprite, Animation
+**Subclasses:** Polygon, Sprite, Animation, Bitmap
 
 ### oriented_offset
 
-Offsets the center of the sprite or animation if `orientation_target` is given. This offset will rotate together with the sprite or animation.
+Offsets the center of this object if `orientation_target` is given. This offset will rotate together with the object.
 
 **Read type:** `Vector`
 
 **Write type:** `Vector`
 
-**Subclasses:** Sprite, Animation
+**Subclasses:** Sprite, Animation, Bitmap
 
 ### light_mode
 
-Whether this sprite or animation should be rendered as a sprite, light or both at once.
+Whether this object should be rendered as a sprite, light or both at once.
 
 **Read type:** `ScriptSpriteLightMode`
 
 **Write type:** `ScriptSpriteLightMode`
 
-**Subclasses:** Sprite, Animation
+**Subclasses:** Sprite, Animation, Bitmap
 
 ### intensity
 
@@ -504,7 +504,7 @@ If this light is rendered with the same orientation as the target entity. Note t
 
 ### animation
 
-Animation prototype name of this animation.
+Name of the [AnimationPrototype](prototype:AnimationPrototype) or [RotatedAnimationPrototype](prototype:RotatedAnimationPrototype) of this animation.
 
 **Read type:** `string`
 
@@ -541,6 +541,38 @@ Current frame of this animation. All writes update `animation_offset` to show th
 **Write type:** `double`
 
 **Subclasses:** Animation
+
+### bitmap_width
+
+Physical width of this bitmap in pixels. It may be drawn stretched/scaled using `sprite_width`/`x_scale`.
+
+**Read type:** `uint16`
+
+**Subclasses:** Bitmap
+
+### bitmap_height
+
+Physical height of this bitmap in pixels. It may be drawn stretched/scaled using `sprite_height`/`y_scale`.
+
+**Read type:** `uint16`
+
+**Subclasses:** Bitmap
+
+### bitmap_format
+
+Pixel format of this bitmap.
+
+**Read type:** `ScriptBitmapFormat`
+
+**Subclasses:** Bitmap
+
+### pixels
+
+Raw pixels of this bitmap in `bitmap_format` format, in rows from top to bottom, each row from left to right.
+
+**Read type:** `string`
+
+**Subclasses:** Bitmap
 
 ### valid
 
@@ -585,4 +617,15 @@ Set the corners of the rectangle with this id.
 
 - `left_top` `ScriptRenderTarget`
 - `right_bottom` `ScriptRenderTarget`
+
+### set_bitmap_data
+
+Replace the pixels and resize this bitmap. The bitmap stays centered on its target.
+
+**Parameters:**
+
+- `bitmap_width` `uint16` - Width of the bitmap in pixels. At most 2048.
+- `bitmap_height` `uint16` - Height of the bitmap in pixels. At most 2048.
+- `bitmap_format` `ScriptBitmapFormat` - Format of `pixels` data.
+- `pixels` `string` - Pixels in rows from top to bottom, each row from left to right.
 

@@ -76,6 +76,14 @@ Defaults to `false`.
 
 **Optional:** Yes
 
+### request_from
+
+Defaults to `"all"`.
+
+**Type:** `RequestFromLocation`
+
+**Optional:** Yes
+
 ### send_to_platform
 
 Defaults to `true`.

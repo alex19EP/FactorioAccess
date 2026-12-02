@@ -49,6 +49,7 @@ This define describes all top-level prototypes and their associated subtypes. It
 - [recipe-category](prototypes/recipe-category.md)
 - [remote-controller](prototypes/remote-controller.md)
 - [resource-category](prototypes/resource-category.md)
+- [rotated-animation](prototypes/rotated-animation.md)
 - [shortcut](prototypes/shortcut.md)
 - [sound](prototypes/sound.md)
 - [space-connection](prototypes/space-connection.md)

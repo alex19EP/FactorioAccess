@@ -222,7 +222,9 @@ Array of tile names that are allowed next to this one.
 
 ### needs_correction
 
-Whether the tile needs tile correction logic applied when it's generated in the world, to prevent graphical artifacts. The tile correction logic disallows 1-wide stripes of the tile, see [Friday Facts #346](https://factorio.com/blog/post/fff-346).
+Whether the tile needs tile correction logic applied when the tile is placed or changed after map generation, to prevent graphical artifacts. The tile correction logic disallows 1-wide stripes of the tile, see [Friday Facts #346](https://factorio.com/blog/post/fff-346).
+
+The map generator always corrects generated tiles based on `layer` and `allowed_neighbors`, regardless of this property.
 
 **Type:** `boolean`
 

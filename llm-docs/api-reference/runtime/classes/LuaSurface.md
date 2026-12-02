@@ -755,6 +755,8 @@ Create a segmented unit on the surface. This differs from creating an entity wit
 
 Create a territory on the surface.
 
+Requires the `segmented_units` [feature flag](runtime:LuaBootstrap::feature_flags) to be enabled.
+
 **Parameters:**
 
 - `chunks` Array[`ChunkPosition`] - The chunks to assign to the new territory. Must contain at least one generated chunk. Any chunks already assigned to existing territories will be removed from those territories. Any territories left with no generated chunks will be deleted from the surface as a result.

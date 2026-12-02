@@ -9,7 +9,7 @@ A [spidertron](https://wiki.factorio.com/Spidertron).
 
 ### energy_source
 
-**Type:** `BurnerEnergySource` | `VoidEnergySource`
+**Type:** `BurnerEnergySource` | `VoidEnergySource` | `ElectricEnergySource`
 
 **Required:** Yes
 

@@ -45,7 +45,7 @@ Vehicle will snap the vertical, horizontal or diagonal axis if it's within this 
 
 ### energy_source
 
-**Type:** `BurnerEnergySource` | `VoidEnergySource`
+**Type:** `BurnerEnergySource` | `VoidEnergySource` | `ElectricEnergySource`
 
 **Required:** Yes
 

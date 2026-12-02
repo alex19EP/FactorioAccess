@@ -695,6 +695,14 @@ Open the Factoriopedia GUI and select a given entry, if any valid ID is given.
 
 Closes the Factoriopedia GUI if it's open.
 
+### open_prototype_explorer_gui
+
+Open the prototype explorer GUI to the given prototype, if it exists.
+
+**Parameters:**
+
+- `prototype` `LuaPrototypeBase`
+
 ### is_cursor_blueprint
 
 Returns whether the player is holding a blueprint. This takes both blueprint items as well as blueprint records from the blueprint library into account.

@@ -1139,6 +1139,18 @@ Ejects this player from the current space platform and lands on the current plan
 
 - `boolean` - If the player successfully landed on the planet.
 
+### travel_to_space_platform
+
+Ejects this player from the current space platform and sends them to the target platform.
+
+**Parameters:**
+
+- `space_platform` `LuaSpacePlatform`
+
+**Returns:**
+
+- `boolean` - If the player was successfully launched towards the given platform.
+
 ### set_zoom_limits
 
 Sets the zoom limits for a specific controller type. To reset a controller's zoom limits to default, pass an empty table for `zoom_limits`.

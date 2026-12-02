@@ -232,7 +232,7 @@ Not available in settings and prototype stages.
 
 **Parameters:**
 
-- `name` `string` - Name of an [AnimationPrototype](prototype:AnimationPrototype).
+- `name` `string` - Name of an [AnimationPrototype](prototype:AnimationPrototype) or [RotatedAnimationPrototype](prototype:RotatedAnimationPrototype).
 
 **Returns:**
 

@@ -2,7 +2,7 @@
 
 **Application:** factorio
 
-**Application Version:** 2.1.25
+**Application Version:** 2.1.26
 
 **API Version:** 6
 

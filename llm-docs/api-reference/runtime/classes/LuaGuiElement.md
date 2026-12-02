@@ -1128,6 +1128,47 @@ Only works for elements in [LuaGui::screen](runtime:LuaGui::screen).
 
 Closes the dropdown list if this is a dropdown and it is open.
 
+### get_tag
+
+Returns the tag with the given name or `nil` if it doesn't exist.
+
+**Parameters:**
+
+- `tag_name` `string`
+
+**Returns:**
+
+- `AnyBasic` *(optional)*
+
+### set_tag
+
+Sets the tag with the given name and value, or removes the tag if `nil` is passed.
+
+**Parameters:**
+
+- `tag_name` `string`
+- `tag` `AnyBasic` | `nil`
+
+### remove_tag
+
+Removes the tag with the given name.
+
+**Parameters:**
+
+- `tag_name` `string`
+
+**Returns:**
+
+- `boolean` - If the tag existed and was removed.
+
+### get_tag_names
+
+Gets the names of all tags on this LuaGuiElement.
+
+**Returns:**
+
+- Array[`string`]
+
 ## Operators
 
 ### index

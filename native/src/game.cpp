@@ -784,7 +784,7 @@ bool resolve(pdb::SymbolTable& symbols) {
    classSlot(layout.entityHasDirection, "Entity", "hasDirection");
    offset(layout.entityQuality, "EntityWithOwner", "qualityID");
    offset(layout.craftingRecipe, "CraftingMachine", "recipeID");
-   offset(layout.mapForces, "Map", "forceManager.sortedForceDataList.begin_");
+   offset(layout.mapForces, "Map", "forceManager.indexToForce.begin_");
    size(layout.itemFilterSize, "IDWithQualityFilter<ID<ItemPrototype,unsigned short> >");
    offset(layout.itemFilterId, "IDWithQualityFilter<ID<ItemPrototype,unsigned short> >", "baseID");
    offset(layout.inserterFilters, "Inserter", "filter");
@@ -1442,7 +1442,7 @@ bool resolve(pdb::SymbolTable& symbols) {
    offset(layout.patchInfoPrototype, "ResourcePatchInfo", "resourcePrototype");
    size(layout.materialIdSize, "MaterialID");
    offset(layout.playerForce, "Player", "forceID.index");
-   offset(layout.mapForceData, "Map", "forceManager.sortedForceDataList.begin_");
+   offset(layout.mapForceData, "Map", "forceManager.indexToForce.begin_");
    address(layout.gameOperatorDelete, "??3@YAXPEAX@Z");
 
    address(layout.processCustomInput, "?processCustomInput@PlayerInputSource@@QEAA_NAEBVEvent@@@Z");

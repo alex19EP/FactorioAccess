@@ -1127,7 +1127,7 @@ struct Layout {
    // (CraftingMachine::draw while rendering a blueprint, RenderParameters flag 0x1000, decides it
    // for RenderParameters::player; CraftingMachine::drawInternal draws the utility sprite
    // crafting_machine_recipe_not_unlocked as an info icon, which entityicons reads).
-   uint32_t mapForces = 0;             // Map::forceManager.sortedForceDataList.begin_, ForceData** by ForceID
+   uint32_t mapForces = 0;             // Map::forceManager.indexToForce.begin_, ForceData** by ForceID
    // Item filters, IDWithQualityFilter: an item ID and a QualityCondition (quality, comparison).
    uint32_t itemFilterSize = 0;
    uint32_t itemFilterId = 0;          // ::baseID, ID<ItemPrototype>
@@ -2006,7 +2006,7 @@ struct Layout {
    uint32_t patchInfoPrototype = 0; // ResourcePatchInfo::resourcePrototype
    uint32_t materialIdSize = 0;     // sizeof(MaterialID)
    uint32_t playerForce = 0;        // Player::forceID.index, uint8_t
-   // Map::forceManager.sortedForceDataList.begin_, ForceData**, indexed by ForceID.
+   // Map::forceManager.indexToForce.begin_, ForceData**, indexed by ForceID.
    uint32_t mapForceData = 0;
    uintptr_t gameOperatorDelete = 0; // the game's operator delete(void*), which frees what its strings hold
 

@@ -34,6 +34,14 @@ Control behavior for space platform hubs
 
 **Write type:** `boolean`
 
+### request_from
+
+From which sources the requests set by the circuit network are requested.
+
+**Read type:** `RequestFromLocation`
+
+**Write type:** `RequestFromLocation`
+
 ### send_to_platform
 
 Whether the signals are used for circuit conditions in the platform's schedule

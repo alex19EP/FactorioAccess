@@ -26,6 +26,8 @@ A dictionary listing the names of all currently active mods and mapping them to 
 
 A dictionary of feature flags mapping to whether they are enabled.
 
+See the [mod structure](auxiliary:mod-structure) documentation for more information on what each feature flag affects.
+
 **Read type:** Table (see below for parameters)
 
 ### test_arg

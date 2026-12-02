@@ -279,9 +279,11 @@ The base game uses the utility sprites `light_medium` and `light_small` for ligh
 
 Create an animation.
 
+If `animation` is a [RotatedAnimationPrototype](prototype:RotatedAnimationPrototype), the orientation picks which direction of it is drawn instead of rotating the sprite. Combine with `orientation_target` and `use_target_orientation` to make it follow the orientation of an entity, such as a car.
+
 **Parameters:**
 
-- `animation` `string` - Name of an [AnimationPrototype](prototype:AnimationPrototype).
+- `animation` `string` - Name of an [AnimationPrototype](prototype:AnimationPrototype) or [RotatedAnimationPrototype](prototype:RotatedAnimationPrototype).
 - `orientation` `RealOrientation` *(optional)* - The orientation of the animation. Default is 0.
 - `x_scale` `double` *(optional)* - Horizontal scale of the sprite. Default is 1. Mutually exclusive with `sprite_width`.
 - `y_scale` `double` *(optional)* - Vertical scale of the sprite. Default is 1. Mutually exclusive with `sprite_height`.
@@ -310,6 +312,58 @@ Create an animation.
 **Returns:**
 
 - `LuaRenderObject`
+
+### draw_bitmap
+
+Create an image from raw pixel data. It behaves like a sprite.
+
+**Parameters:**
+
+- `bitmap_width` `uint16` - Physical width of the bitmap in pixels. At most 2048.
+- `bitmap_height` `uint16` - Physical height of the bitmap in pixels. At most 2048.
+- `bitmap_format` `ScriptBitmapFormat` - Format of `pixels` data.
+- `pixels` `string` - Pixels in rows from top to bottom, each row from left to right.
+- `orientation` `RealOrientation` *(optional)* - The orientation of the image. Default is 0.
+- `x_scale` `double` *(optional)* - Horizontal scale of the sprite. Default is 1. Mutually exclusive with `sprite_width`.
+- `y_scale` `double` *(optional)* - Vertical scale of the sprite. Default is 1. Mutually exclusive with `sprite_height`.
+- `sprite_width` `double` *(optional)* - Width of the sprite in tiles. If given, the sprite is stretched to this width regardless of its original size. Mutually exclusive with `x_scale`.
+- `sprite_height` `double` *(optional)* - Height of the sprite in tiles. If given, the sprite is stretched to this height regardless of its original size. Mutually exclusive with `y_scale`.
+- `tint` `Color` *(optional)*
+- `render_layer` `RenderLayer` *(optional)* - Render layer of the image. Defaults to `"arrow"`.
+- `orientation_target` `ScriptRenderTarget` *(optional)* - If given, the image rotates so that it faces this target. Note that `orientation` is still applied to the image.
+- `use_target_orientation` `boolean` *(optional)* - Only used if `orientation_target` is a LuaEntity.
+- `oriented_offset` `Vector` *(optional)* - Offsets the center of the image if `orientation_target` is given. This offset will rotate together with the image.
+- `target` `ScriptRenderTarget` - Center of the image.
+- `surface` `SurfaceIdentification`
+- `time_to_live` `uint32` *(optional)* - In ticks. Defaults to living forever.
+- `blink_interval` `uint16` *(optional)* - In ticks. Defaults to 0 (no blinking). Game alerts use 30.
+- `forces` `ForceSet` *(optional)* - The forces that this object is rendered to. Passing `nil` or an empty table will render it to all forces.
+- `players` Array[`PlayerIdentification`] *(optional)* - The players that this object is rendered to. Passing `nil` or an empty table will render it to all players.
+- `visible` `boolean` *(optional)* - If this is rendered to anyone at all. Defaults to true.
+- `only_in_alt_mode` `boolean` *(optional)* - If this should only be rendered in alt mode. Defaults to false.
+- `tall` `boolean` *(optional)* - If this will be translucent when "Hide tall entities" mode is active. Defaults to false.
+- `render_mode` `ScriptRenderMode` *(optional)* - Mode which this object should render in. Defaults to "game".
+- `light_mode` `ScriptSpriteLightMode` *(optional)* - Whether this object should be rendered as a sprite, light or both at once. Defaults to "occluder".
+
+**Returns:**
+
+- `LuaRenderObject`
+
+**Examples:**
+
+```
+-- Copy the chart of chunk {0, 0} and render it in game view.
+local chart = game.player.force.get_chunk_chart(game.player.surface, {0, 0})
+if chart then
+  rendering.draw_bitmap{bitmap_width = 32, bitmap_height = 32, bitmap_format = "bgr565", pixels = chart, target = {16, 16}, x_scale = 32, y_scale = 32, surface = game.player.surface, render_mode = "game", render_layer = "arrow"}
+end
+```
+
+```
+-- Draw a 2x2 tiles large red and blue checkerboard at the player's position.
+local red, blue = string.char(255, 0, 0, 255), string.char(0, 0, 255, 255)
+rendering.draw_bitmap{bitmap_width = 2, bitmap_height = 2, bitmap_format = "rgba8888", pixels = red .. blue .. blue .. red, x_scale = 32, y_scale = 32, target = game.player.position, surface = game.player.surface}
+```
 
 ### get_all_objects
 

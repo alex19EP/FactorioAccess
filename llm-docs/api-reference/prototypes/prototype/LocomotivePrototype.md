@@ -21,7 +21,7 @@ A [locomotive](https://wiki.factorio.com/Locomotive).
 
 ### energy_source
 
-**Type:** `BurnerEnergySource` | `VoidEnergySource`
+**Type:** `BurnerEnergySource` | `VoidEnergySource` | `ElectricEnergySource`
 
 **Required:** Yes
 

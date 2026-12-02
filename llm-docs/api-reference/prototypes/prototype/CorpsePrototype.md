@@ -271,7 +271,7 @@ Variation count must be the same as `animation` variation count. Direction count
 
 May not be an empty array. May not be used if there is no `animation` defined.
 
-The inner arrays are called "groups" and must all have the same size.
+The inner arrays are called "groups" and must all have the same size - which must be between 1 and 255.
 
 The indices map to the directions of `animation` and they are 1-indexed. After the `shuffle_directions_at_frame` frame of the `animation`, these indices are used as the direction when choosing which frame to render. The chosen shuffled direction can be any direction in the same group as the non-shuffled direction. Which direction is chosen from the group depends on the shuffle variation which is `dying_graphics_variation % group_size`.
 
