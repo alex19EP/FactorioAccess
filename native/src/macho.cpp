@@ -19,7 +19,8 @@ constexpr size_t kHeaderSize = 32;
 constexpr size_t kNlistSize = 16;
 constexpr uint8_t kStab = 0xE0, kTypeMask = 0x0E, kSect = 0x0E;
 
-template <class T> T read(const uint8_t* p) {
+template <class T>
+T read(const uint8_t* p) {
    T value;
    std::memcpy(&value, p, sizeof value);
    return value;
@@ -59,7 +60,8 @@ Image::Image(const uint8_t* header, size_t size, bool mapped) : header_(header),
       const uint32_t kind = read<uint32_t>(command), length = read<uint32_t>(command + 4);
       if (length < 8 || command + length > end) return;
       if (kind == kSegment64 && length >= 72) {
-         const std::string_view name(reinterpret_cast<const char*>(command + 8), strnlen(reinterpret_cast<const char*>(command + 8), 16));
+         const std::string_view name(reinterpret_cast<const char*>(command + 8),
+                                     strnlen(reinterpret_cast<const char*>(command + 8), 16));
          if (name == "__TEXT") {
             // The header sits at the start of __TEXT, so where it is gives the slide.
             slide_ = static_cast<int64_t>(reinterpret_cast<uintptr_t>(header) - read<uint64_t>(command + 24));
