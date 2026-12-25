@@ -204,3 +204,23 @@ Removes a tag with the given name from the specified redo item.
 
 - `boolean` - Whether the tag existed and was successfully removed.
 
+### undo
+
+Applies the next undo item, as if the player used undo.
+
+Unlike the player action, this does not play a sound or ask for confirmation for old undo items.
+
+**Returns:**
+
+- `boolean` - Whether an undo item was applied.
+
+### redo
+
+Applies the next redo item, as if the player used redo.
+
+Unlike the player action, this does not play a sound.
+
+**Returns:**
+
+- `boolean` - Whether a redo item was applied.
+

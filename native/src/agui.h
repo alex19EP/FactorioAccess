@@ -581,9 +581,12 @@ std::vector<std::vector<Shortcut>> shortcutBarRows(const Widget* shortcutBar);
 // The button that opens and closes the list of every shortcut, where the player chooses those on
 // the bar.
 const Widget* shortcutBarListButton(const Widget* shortcutBar);
-// While that list is open, its checkboxes in its order, one per shortcut, named with it and checked
-// while the shortcut is on the bar; otherwise empty.
-std::vector<const Widget*> shortcutBarListCheckBoxes(const Widget* shortcutBar);
+// Each visible row in the expanded list runs the shortcut on the left and docks it on the right.
+struct ShortcutListRow {
+   Shortcut shortcut;
+   const Widget* dockCheckbox;
+};
+std::vector<ShortcutListRow> shortcutBarListRows(const Widget* shortcutBar);
 
 // The side menu at the top right (SideMenu), or null outside a game or while the view has none (a
 // gamepad, or a mod hiding it).

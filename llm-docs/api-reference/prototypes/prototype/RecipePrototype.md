@@ -212,7 +212,7 @@ The amount of time it takes to make this recipe. Must be `> 0.001`. Equals the n
 
 Must be >= 0.
 
-**Type:** `double`
+**Type:** `EffectValue`
 
 **Optional:** Yes
 

@@ -683,6 +683,10 @@ Open the technology GUI and select a given technology.
 
 - `technology` `TechnologyID` *(optional)* - The technology to select after opening the GUI.
 
+### close_technology_gui
+
+Closes the technology GUI if it's open.
+
 ### open_factoriopedia_gui
 
 Open the Factoriopedia GUI and select a given entry, if any valid ID is given.

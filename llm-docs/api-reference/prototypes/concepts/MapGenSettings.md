@@ -38,6 +38,14 @@ Map of property name (`"elevation"`, etc) to name of noise expression that will 
 
 **Optional:** Yes
 
+### property_expressions
+
+Map of property name (`"elevation"`, etc) to a runtime-parsed noise expression, e.g. `"elevation_lakes - 10"`. Entries may be omitted. A property present in `property_expressions` takes precedence over `property_expression_names`.
+
+**Type:** Dictionary[`string`, `NoiseExpression`]
+
+**Optional:** Yes
+
 ### starting_points
 
 Array of the positions of the starting areas.

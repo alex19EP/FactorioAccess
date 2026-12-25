@@ -1886,7 +1886,7 @@ Not all entities support quality and will give the "normal" quality back if they
 
 ### rail_layer
 
-Gets rail layer of a given signal
+Gets rail layer of a given signal.
 
 **Read type:** `defines.rail_layer`
 
@@ -3945,7 +3945,7 @@ Gets a single wire connector of this entity, if any.
 **Parameters:**
 
 - `wire_connector_id` `defines.wire_connector_id` - Identifier of a specific connector to get
-- `or_create` `boolean` - If true and connector does not exist, it will be allocated if possible
+- `or_create` `boolean` *(optional)* - If `true` and connector does not exist, it will be allocated if possible. Defaults to `false`.
 
 **Returns:**
 
@@ -3953,11 +3953,11 @@ Gets a single wire connector of this entity, if any.
 
 ### get_wire_connectors
 
-Gets all wire connectors of this entity
+Gets all wire connectors of this entity.
 
 **Parameters:**
 
-- `or_create` `boolean` - If true, it will try to create all connectors possible
+- `or_create` `boolean` *(optional)* - If `true`, it will try to create all connectors possible. Defaults to `false`.
 
 **Returns:**
 
@@ -3965,7 +3965,7 @@ Gets all wire connectors of this entity
 
 ### get_rail_end
 
-Gets a LuaRailEnd object for specified end of this rail
+Gets a LuaRailEnd object for the specified end of this rail.
 
 **Parameters:**
 

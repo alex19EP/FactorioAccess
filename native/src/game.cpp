@@ -1112,6 +1112,7 @@ bool resolve(pdb::SymbolTable& symbols) {
    offset(layout.shortcutBarList, "ShortcutBarGui", "shortcutSelectionFrame");
    offset(layout.shortcutBarListOpen, "ShortcutBarGui", "shortcutSelectionFrameVisible");
    offset(layout.shortcutBarListRows, "ShortcutBarGui", "shortcutRows");
+   offset(layout.shortcutRowButton, "ShortcutBarGui::ShortcutRow", "button");
    offset(layout.shortcutRowCheckBox, "ShortcutBarGui::ShortcutRow", "dockCheckbox");
    offset(layout.shortcutButtonBehavior, "ShortcutButton", "behavior");
    offset(layout.shortcutBehaviorPrototype, "ShortcutBehavior", "prototype");
@@ -1607,7 +1608,9 @@ bool resolve(pdb::SymbolTable& symbols) {
    size(layout.entitySearchSize, "EntitySearch<Entity>");
    offset(layout.entitySearchContent, "EntitySearch<Entity>", "content");
    size(layout.boundingBoxSize, "BoundingBox");
-   address(layout.entityElectricSource, "?getElectricEnergySource@Entity@@QEBAPEAVElectricEnergySource@@XZ");
+   classSlot(layout.entityGetEnergySource, "Entity", "getEnergySource");
+   offset(layout.energySourceType, "EnergySource", "type");
+   enumerator(layout.energySourceElectric, "EnergySourceType", "Electric");
    classSlot(layout.prototypePowerConsumption, "EntityPrototype", "maximumPowerConsumption");
    classSlot(layout.prototypePowerOutput, "EntityPrototype", "maximumPowerOutput");
    classSlot(layout.entityDropPosition, "Entity", "getDropTargetPosition");

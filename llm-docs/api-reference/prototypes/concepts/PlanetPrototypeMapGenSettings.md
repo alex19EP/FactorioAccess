@@ -40,6 +40,14 @@ Map of property name (e.g. "elevation") to name of noise expression that will pr
 
 **Optional:** Yes
 
+### property_expressions
+
+Map of property name (`"elevation"`, etc) to a runtime-parsed noise expression, e.g. `"elevation_lakes - 10"`. Entries may be omitted. A property present in `property_expressions` takes precedence over `property_expression_names`.
+
+**Type:** Dictionary[`string`, `NoiseExpression`]
+
+**Optional:** Yes
+
 ### moisture_climate_control
 
 Used for showing the planet icon in map generator GUI next to moisture climate control.

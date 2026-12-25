@@ -86,7 +86,7 @@ The number of research units required for this technology.
 
 This is multiplied by the current research cost multiplier, unless [LuaTechnologyPrototype::ignore_tech_cost_multiplier](runtime:LuaTechnologyPrototype::ignore_tech_cost_multiplier) is `true`.
 
-**Read type:** `uint32`
+**Read type:** `uint64`
 
 ### research_unit_energy
 

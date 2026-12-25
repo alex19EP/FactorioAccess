@@ -78,7 +78,7 @@ Used to determine how many extra items are put into an assembling machine before
 
 The maximal productivity bonus that can be achieved with this recipe.
 
-**Read type:** `double`
+**Read type:** `EffectValue`
 
 ### allow_inserter_overload
 

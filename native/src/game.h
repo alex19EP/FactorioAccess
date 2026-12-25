@@ -1557,6 +1557,7 @@ struct Layout {
    uint32_t shortcutBarList = 0;         // ShortcutBarGui::shortcutSelectionFrame, agui::Frame
    uint32_t shortcutBarListOpen = 0;     // ShortcutBarGui::shortcutSelectionFrameVisible, bool
    uint32_t shortcutBarListRows = 0;     // ShortcutBarGui::shortcutRows, std::vector<std::unique_ptr<ShortcutRow>>
+   uint32_t shortcutRowButton = 0;       // ShortcutBarGui::ShortcutRow::button, usable even when docked
    uint32_t shortcutRowCheckBox = 0;     // ShortcutBarGui::ShortcutRow::dockCheckbox: checked while on the bar
    uint32_t shortcutButtonBehavior = 0;  // ShortcutButton::behavior, ShortcutBehavior*
    uint32_t shortcutBehaviorPrototype = 0; // ShortcutBehavior::prototype, ShortcutPrototype* (a PrototypeBase)
@@ -2254,8 +2255,8 @@ struct Layout {
    uint32_t wireConnectionSize = 0;
    // What a pole powers, as ElectricPole::connectEnergySources finds it: the entities that
    // EntitySearch<Entity>(Surface&, BoundingBox const&) finds in BoundingBox ElectricPole::
-   // getSupplyArea() const (returned through a pointer), each with an electric energy source
-   // (ElectricEnergySource* Entity::getElectricEnergySource() const). EntitySearch::content is a
+   // getSupplyArea() const (returned through a pointer). The pole calls Entity::getEnergySource()
+   // and checks the source's type for EnergySourceType::Electric. EntitySearch::content is a
    // std::vector<Entity*>, freed by ~EntitySearch. Consumers and producers are told apart as
    // LuaEntityPrototype::get_max_energy_usage / production do: the slots of double EntityPrototype::
    // maximumPowerConsumption(ID<QualityPrototype>, ForceData const*) const and maximumPowerOutput(
@@ -2266,7 +2267,9 @@ struct Layout {
    uint32_t entitySearchSize = 0;
    uint32_t entitySearchContent = 0;
    uint32_t boundingBoxSize = 0;
-   uintptr_t entityElectricSource = 0;
+   uint32_t entityGetEnergySource = 0;
+   uint32_t energySourceType = 0;       // EnergySource::type, uint8
+   uint32_t energySourceElectric = 0;
    uint32_t prototypePowerConsumption = 0;
    uint32_t prototypePowerOutput = 0;
    // Where a drill drops what it mines: Optional<MapPosition> Entity::getDropTargetPosition() const,

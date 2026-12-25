@@ -2582,8 +2582,6 @@ An alternative prototype that will be used to display info about this prototype 
 
 **Read type:** Array[`TileBuildabilityRule`]
 
-**Optional:** Yes
-
 ### support_range
 
 **Read type:** `float`

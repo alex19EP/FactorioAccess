@@ -962,6 +962,10 @@ Is the specified planet unlocked for this force?
 
 - `name` `SpaceLocationID` - Name of the planet.
 
+**Returns:**
+
+- `boolean`
+
 ### is_visible
 
 Is the given unlockable ID visible either through computed technologies or script set state.
@@ -1018,6 +1022,10 @@ Is the specified quality unlocked for this force?
 **Parameters:**
 
 - `quality` `QualityID` - Name of the quality.
+
+**Returns:**
+
+- `boolean`
 
 ### lock_space_platforms
 

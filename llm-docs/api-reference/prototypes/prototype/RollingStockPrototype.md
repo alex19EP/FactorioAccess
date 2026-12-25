@@ -121,6 +121,8 @@ In tiles. Used to determine how often `drive_over_tie_trigger` is triggered.
 
 ### allow_manual_color
 
+If this is `false`, then the rolling stock can't have its color changed by any means, whether by the player, automatically by the game, or by script. Instead it will always have the default color.
+
 **Type:** `boolean`
 
 **Optional:** Yes

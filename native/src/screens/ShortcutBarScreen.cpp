@@ -73,11 +73,18 @@ void AddShortcuts(graph::GraphBuilder& builder, const Widget* bar)
         });
 }
 
-void AddList(graph::GraphBuilder& builder, const std::vector<const Widget*>& boxes)
+void AddList(graph::GraphBuilder& builder, const std::vector<agui::ShortcutListRow>& rows)
 {
     builder.BeginStop("list");
-    for (std::size_t i = 0; i < boxes.size(); ++i)
-        builder.AddItem(graph::ControlId::Referenced(boxes[i], std::format("list/{}", i)), ControlNode(boxes[i]));
+    for (std::size_t i = 0; i < rows.size(); ++i)
+    {
+        const auto& [shortcut, box] = rows[i];
+        builder.StartRow("list");
+        builder.AddItem(
+            graph::ControlId::Referenced(shortcut.button, std::format("action/{}", i)), ShortcutNode(shortcut));
+        builder.AddItem(graph::ControlId::Referenced(box, std::format("list/{}", i)), ControlNode(box));
+        builder.EndRow();
+    }
 }
 
 } // namespace
@@ -100,16 +107,16 @@ void ShortcutBarScreen::Build(graph::GraphBuilder& builder)
 {
     if (!_bar || FindBar() != _bar)
         return;
-    std::vector<const Widget*> boxes = agui::shortcutBarListCheckBoxes(_bar);
-    bool listing = !boxes.empty();
-    // Opening the list lands on its first shortcut; closing it back on the button that opened it.
+    auto rows = agui::shortcutBarListRows(_bar);
+    bool listing = !rows.empty();
+    // Open on the first docking checkbox. Left reaches its action. Close on the list button.
     if (listing && !_listing)
         _landing = "list/0";
     else if (!listing && _listing)
         _landing = kListButtonKey;
     _listing = listing;
     if (listing)
-        AddList(builder, boxes);
+        AddList(builder, rows);
     else
         AddShortcuts(builder, _bar);
 }

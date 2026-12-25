@@ -992,7 +992,7 @@ std::string poleSupply(const std::byte* pole) {
    using SupplyArea = void* (*)(const void* pole, std::byte* out);
    using Search = void* (*)(std::byte* search, const void* surface, const std::byte* area);
    using Destroy = void (*)(std::byte* search);
-   using ElectricSource = const void* (*)(const void* entity);
+   using EnergySource = const void* (*)(const void* entity);
    using Quality = uint8_t* (*)(const void* entity, uint8_t* out);
    using Consumption = double (*)(const void* prototype, uint8_t quality, const void* force);
    using Output = double (*)(const void* prototype, uint8_t quality);
@@ -1008,7 +1008,8 @@ std::string poleSupply(const std::byte* pole) {
    int64_t producers = 0;
    for (const std::byte* const* it = first; it != last; ++it) {
       const std::byte* entity = *it;
-      if (!reinterpret_cast<ElectricSource>(layout.entityElectricSource)(entity)) continue;
+      const void* source = virtualAt<EnergySource>(entity, layout.entityGetEnergySource)(entity);
+      if (!source || at<uint8_t>(source, layout.energySourceType) != layout.energySourceElectric) continue;
       uint8_t quality = 0;
       virtualAt<Quality>(entity, layout.entityGetQuality)(entity, &quality);
       const std::byte* prototype = prototypeOf(entity);

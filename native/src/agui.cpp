@@ -1179,7 +1179,7 @@ const Widget* shortcutBar() {
 }
 
 std::vector<std::vector<Shortcut>> shortcutBarRows(const Widget* shortcutBar) {
-   // Columns with no shortcut at all are hidden; the rest show every place, empty or not.
+   // The game hides empty columns and those that do not fit on screen.
    std::vector<const Widget*> columns;
    const auto& all = at<stdabi::Vector<const Widget* const>>(shortcutBar, layout.shortcutBarColumns);
    for (const Widget* const* it = all.first; it != all.last; ++it)
@@ -1191,6 +1191,7 @@ std::vector<std::vector<Shortcut>> shortcutBarRows(const Widget* shortcutBar) {
       if (rows.size() < buttons.size()) rows.resize(buttons.size());
       for (size_t row = 0; row < buttons.size(); ++row) {
          const Widget* button = buttons[row];
+         if (!visible(button)) continue;
          const std::byte* behavior = at<const std::byte*>(button, layout.shortcutButtonBehavior);
          if (!behavior) continue;
          rows[row].push_back({button, localisedName(at<const std::byte*>(behavior, layout.shortcutBehaviorPrototype)),
@@ -2030,14 +2031,18 @@ void hoverEquipmentCell(const Widget* holder, int x, int y) {
    *hover = {x * width + width / 2, y * height + height / 2};
 }
 
-std::vector<const Widget*> shortcutBarListCheckBoxes(const Widget* shortcutBar) {
-   std::vector<const Widget*> boxes;
-   if (!at<bool>(shortcutBar, layout.shortcutBarListOpen)) return boxes;
+std::vector<ShortcutListRow> shortcutBarListRows(const Widget* shortcutBar) {
+   std::vector<ShortcutListRow> result;
+   if (!at<bool>(shortcutBar, layout.shortcutBarListOpen)) return result;
    const auto& rows = at<stdabi::Vector<const Widget* const>>(shortcutBar, layout.shortcutBarListRows);
-   for (const Widget* const* it = rows.first; it != rows.last; ++it)
+   for (const Widget* const* it = rows.first; it != rows.last; ++it) {
       // The list's search hides the rows it filters out.
-      if (visible(*it)) boxes.push_back(member(*it, layout.shortcutRowCheckBox));
-   return boxes;
+      if (!visible(*it)) continue;
+      const Widget* button = member(*it, layout.shortcutRowButton);
+      const Widget* box = member(*it, layout.shortcutRowCheckBox);
+      result.push_back({{button, text(box), buttonIsToggle(button)}, box});
+   }
+   return result;
 }
 
 bool isFocusable(const Widget* widget) { return callVirtual<bool>(widget, layout.slotIsFocusable); }

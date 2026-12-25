@@ -6,7 +6,7 @@
 // Two stops. The shortcuts, a row per row of buttons as the bar lays them out, each named with its
 // shortcut; one that stays on or off (the personal roboport, alt mode) says whether it is pressed.
 // Then the button that opens the list of every shortcut, read instead as that list while it is
-// open: a checkbox per shortcut, checked while it is on the bar.
+// open: each row has the shortcut button and a checkbox to dock it on the bar.
 //
 // Every shortcut is the game's own button, clicked as the Gui clicks it, so Enter does what a click
 // does in vanilla: it gives the planner or remote, undoes, toggles.

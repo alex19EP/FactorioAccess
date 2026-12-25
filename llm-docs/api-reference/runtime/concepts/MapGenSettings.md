@@ -70,6 +70,14 @@ Overrides for tile property value generators.
 
 **Optional:** Yes
 
+### property_expressions
+
+Inline noise expression overrides for tile property value generators. Unlike `property_expression_names`, values are parsed as full noise expressions. Takes precedence over `property_expression_names`.
+
+**Type:** Dictionary[`string`, `string`]
+
+**Optional:** Yes
+
 ### seed
 
 ) The random seed used to generated this map.
